@@ -7,7 +7,7 @@ from typing import overload
 import toml
 import typer
 from loguru import logger
-from rich import print
+import rich
 from rich.columns import Columns
 from rich.table import Table
 
@@ -101,7 +101,7 @@ def list_token(config_path: Path = Path("~/.config/auto-token/config.toml"), log
     for token in config.tokens:
         envs = Columns(e.name for e in token.envs)
         table.add_row(token.name, str(token.active), envs, end_section=True)
-    print(table)
+    rich.print(table)
 
 
 @app.command("add")
